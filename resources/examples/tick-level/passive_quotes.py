@@ -22,7 +22,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-import _data  # noqa: E402
+import resources.examples._data as _data  # noqa: E402
 from raptorbt import BacktestConfig, Strategy, run_tick_strategy  # noqa: E402
 from raptorbt.strategy import orders  # noqa: E402
 
