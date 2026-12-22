@@ -166,16 +166,9 @@ from raptorbt.errors import (
 try:  # Python 3.8+
     from importlib.metadata import PackageNotFoundError, version as _pkg_version
 
-    __version__ = _pkg_version("raptorbt")
+    __version__ = _pkg_version("agi-raptorbt")
 except Exception:  # pragma: no cover - source checkout without install metadata
     __version__ = "unknown"
-
-# Tell the log, at most once a day, if this install is behind the latest
-# release. Runs on a daemon thread and swallows every failure, so it cannot
-# delay or break this import. Opt out with RAPTORBT_NO_VERSION_CHECK=1.
-from raptorbt.version_check import check_for_update as _check_for_update
-
-_check_for_update(__version__)
 
 # Opt-in, off by default; when enabled it reports to the maintainers' own server unless
 # you name another: see raptorbt.crash_report and the README.

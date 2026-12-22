@@ -3,11 +3,12 @@ requires = ["maturin>=1.4,<2.0"]
 build-backend = "maturin"
 
 [project]
-name = "raptorbt"
+name = "agi-raptorbt"
 version = "1.2.0"
 description = "High-performance Rust backtesting engine with Python bindings. Bar-level and tick-level simulation with sub-millisecond execution and a minimal footprint."
 readme = "README.md"
 requires-python = ">=3.10"
+dependencies = ["numpy"]
 license = {file = "LICENSE"}
 authors = [
     {name = "Alphabench", email = "contact@alphabench.in"}
@@ -34,6 +35,7 @@ classifiers = [
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
     "Topic :: Office/Business :: Financial :: Investment",
     "Topic :: Scientific/Engineering :: Information Analysis",
     "Typing :: Typed",
@@ -63,9 +65,9 @@ oracle = [
 
 [project.urls]
 Homepage = "https://www.alphabench.in/raptorbt"
-Repository = "https://github.com/alphabench/raptorbt"
+Repository = "https://github.com/AGI-Capital/agi-raptorbt"
 Documentation = "https://www.alphabench.in/raptorbt"
-"Bug Tracker" = "https://github.com/alphabench/raptorbt/issues"
+"Bug Tracker" = "https://github.com/AGI-Capital/agi-raptorbt/issues"
 
 [tool.maturin]
 features = ["pyo3/extension-module"]

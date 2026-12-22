@@ -413,7 +413,7 @@ def test_version_matches_package_metadata():
     """__version__ was hardcoded and drifted from the crate before 0.5.0."""
     from importlib.metadata import version
 
-    assert raptorbt.__version__ == version("raptorbt")
+    assert raptorbt.__version__ == version("agi-raptorbt")
 
 
 def test_session_constants_exported():
