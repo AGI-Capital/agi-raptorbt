@@ -14,8 +14,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, ubuntu-24.04-arm, macos-15-intel, macos-15, windows-latest]
-        python: ['3.10', '3.11', '3.12', '3.13', '3.14']
+        os: [ubuntu-latest, windows-latest]
+        python: ['3.14']
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -70,4 +70,4 @@ jobs:
         run: |
           gh release create "$GITHUB_REF_NAME" dist/*.whl --repo "$GITHUB_REPOSITORY" \
             --verify-tag --title "agi-raptorbt $GITHUB_REF_NAME" \
-            --notes "Prebuilt CPython wheels for Windows x64, macOS and Linux. Install agi-raptorbt and import raptorbt."
+            --notes "CPython 3.14 wheels for Windows x64 and Linux x86-64. Install agi-raptorbt and import raptorbt."

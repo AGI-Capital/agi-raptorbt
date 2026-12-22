@@ -19,7 +19,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import numpy as np  # noqa: E402
 
-import _data  # noqa: E402
+import resources.examples._data as _data  # noqa: E402
 from raptorbt.analysis import Session  # noqa: E402
 
 

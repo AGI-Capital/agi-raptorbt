@@ -24,7 +24,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-import _data  # noqa: E402
+import resources.examples._data as _data  # noqa: E402
 from raptorbt import BacktestConfig, Indicator, Strategy, run_strategy_backtest  # noqa: E402
 
 TREND_BARS = 4  # how many 15-minute closes make the trend
