@@ -76,8 +76,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest]
-        python-version: ['3.10', '3.11', '3.12', '3.13']
+        os: [ubuntu-latest, windows-latest]
+        python-version: ['3.14']
     steps:
       - uses: actions/checkout@v4
 
@@ -86,10 +86,20 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
 
+      # Windows checks out the skills symlink as a text file.
+      - name: Bundle skills on Windows
+        if: runner.os == 'Windows'
+        shell: bash
+        run: |
+          if [ -f python/raptorbt/skills/_data ]; then
+            rm python/raptorbt/skills/_data
+            cp -R skills python/raptorbt/skills/_data
+          fi
+
       - name: Build wheel
         uses: PyO3/maturin-action@v1
         with:
-          args: --release --out dist --interpreter python${{ matrix.python-version }}
+          args: --locked --release --out dist --interpreter ${{ runner.os == 'Linux' && format('python{0}', matrix.python) || 'python' }}
 
       - name: Install wheel and run behavioral tests
         shell: bash
